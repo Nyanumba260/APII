@@ -53,3 +53,21 @@ function displayProducts(products){
         `;
     });
 }
+
+
+document.getElementById("search")
+.addEventListener("keyup", function(){
+
+    let searchValue =
+    document.getElementById("search").value.toLowerCase();
+
+    let filteredProducts = allProducts.filter(product => {
+
+        return product.title
+        .toLowerCase()
+        .includes(searchValue);
+    });
+
+    displayProducts(filteredProducts);
+
+});
